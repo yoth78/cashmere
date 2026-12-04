@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #123F3C;
+  --brand-primary-deep: #0D302E;
+  --brand-primary-soft: #1B524E;
+  --brand-border-dark: #3C6662;
+  --brand-accent: #E8CCB6;
+  --brand-accent-hover: #DFBCA0;
+  --brand-bronze: #8A5A3C;
+  --brand-cream: #F6F1E9;
+  --brand-cream-soft: #EDE9E1;
+  --brand-ink: #123F3B;
+  --brand-body: #4D5956;
+  --brand-muted: #6A736F;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--brand-cream);
+  color: var(--brand-ink);
+}
+
+body {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background-color: var(--brand-cream);
+  color: var(--brand-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial typography defaults */
+h1, h2, h3, .font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Subtle glint sweep on luxury buttons */
+.btn-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glint::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(232, 204, 182, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-glint:hover::after {
+  left: 130%;
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EDE9E1;
+}
+::-webkit-scrollbar-thumb {
+  background: #3C6662;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #123F3C;
+}
