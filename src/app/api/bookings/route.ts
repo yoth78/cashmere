@@ -1,9 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { createBooking, listBookingsWithNotes } from '@/lib/db';
 import { dispatchBookingEmails } from '@/lib/email';
+import { saveUploadedFile } from '@/lib/uploads';
 
 export async function GET(req: NextRequest) {
   if (!(await isAdminAuthenticated(req))) {
@@ -67,14 +66,9 @@ export async function POST(req: NextRequest) {
             { status: 400 }
           );
         }
-        const safeOriginal = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'briefs');
-        fs.mkdirSync(uploadDir, { recursive: true });
-        const uniqueName = `${Date.now()}-${safeOriginal}`;
-        const buf = Buffer.from(await file.arrayBuffer());
-        fs.writeFileSync(path.join(uploadDir, uniqueName), buf);
-        briefFileUrl = `/uploads/briefs/${uniqueName}`;
-        briefFileName = file.name;
+        const saved = await saveUploadedFile('briefs', file);
+        briefFileUrl = saved.url;
+        briefFileName = saved.fileName;
       }
     } else {
       const body = await req.json();

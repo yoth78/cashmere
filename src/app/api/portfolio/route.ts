@@ -1,9 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/admin-auth';
 import { listPortfolioItems, upsertPortfolioItem } from '@/lib/db';
 import { PortfolioItem } from '@/lib/data';
+import { saveUploadedFile } from '@/lib/uploads';
 
 export async function GET() {
   return NextResponse.json({ items: listPortfolioItems() });
@@ -41,12 +40,8 @@ export async function POST(req: NextRequest) {
 
       const file = form.get('mediaFile');
       if (file && file instanceof File && file.size > 0) {
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'portfolio');
-        fs.mkdirSync(uploadDir, { recursive: true });
-        const unique = `${Date.now()}-${safeName}`;
-        fs.writeFileSync(path.join(uploadDir, unique), Buffer.from(await file.arrayBuffer()));
-        coverImage = `/uploads/portfolio/${unique}`;
+        const saved = await saveUploadedFile('portfolio', file);
+        if (saved.url) coverImage = saved.url;
       }
 
       const item: PortfolioItem = {
