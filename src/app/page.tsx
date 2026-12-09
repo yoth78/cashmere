@@ -13,12 +13,12 @@ import {
 } from 'lucide-react';
 import {
   BRAND_CONTACT,
-  CLIENT_LOGOS,
   CORE_SERVICES,
   CORPORATE_FAQS,
   CORPORATE_PACKAGES,
 } from '@/lib/data';
 import { getSiteStats, getSocialLinks, listPortfolioItems } from '@/lib/db';
+import { ClientLogoMarquee } from '@/components/ClientLogoMarquee';
 import { HomeHeroClient } from '@/components/HomeHeroClient';
 import { EditorialDivider, SectionEyebrow, SparkleGlint } from '@/components/SparkleAccent';
 import { SocialEmbedSection } from '@/components/SocialEmbedSection';
@@ -100,20 +100,7 @@ export default function HomePage() {
             <p className="text-[11px] uppercase tracking-[0.24em] text-cashmere-bronze text-center mb-6">
               Trusted by Global Enterprises, Diplomatic Missions & Ethiopian Institutions
             </p>
-            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 gap-3 items-center">
-              {CLIENT_LOGOS.slice(0, 8).map((client) => (
-                <div
-                  key={client.name}
-                  className="bg-ivory-card border border-cashmere-sand/40 p-2.5 flex items-center justify-center h-16"
-                >
-                  <img
-                    src={client.image}
-                    alt={client.name}
-                    className="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                  />
-                </div>
-              ))}
-            </div>
+            <ClientLogoMarquee />
           </div>
         </div>
       </section>
