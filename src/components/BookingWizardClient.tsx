@@ -10,7 +10,7 @@ import {
   Check,
   CheckCircle2,
   FileUp,
-  MessageCircle,
+ 
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -487,7 +487,7 @@ export function BookingWizardClient() {
 
               <div>
                 <label className="block text-xs uppercase tracking-[0.18em] font-semibold text-emerald-brand mb-2">
-                  Phone / WhatsApp Number *
+                  Phone Number *
                 </label>
                 <input
                   type="tel"
@@ -589,22 +589,11 @@ export function BookingWizardClient() {
                 Next Steps
               </p>
               <p>1. Christina Mishell & our planning unit review your brief within 24 business hours.</p>
-              <p>2. We connect via phone/WhatsApp to align on venue options and production scope.</p>
+              <p>2. We connect by phone or email to align on venue options and production scope.</p>
               <p>3. You receive a tailored corporate proposal and transparent ETB budget schedule.</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <a
-                href={`https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello Cashmere Events, we just submitted booking ${confirmed.reference_code} for ${confirmed.company_name}.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-emerald-brand text-ivory hover:bg-emerald-deep px-6 py-3 text-xs uppercase tracking-[0.16em] font-semibold"
-              >
-                <MessageCircle className="w-4 h-4 text-cashmere-blush" />
-                <span>Fast-Track on WhatsApp</span>
-              </a>
               <Link
                 href="/"
                 className="inline-flex items-center gap-2 border border-emerald-brand text-emerald-brand hover:bg-emerald-brand hover:text-ivory px-6 py-3 text-xs uppercase tracking-[0.16em] font-semibold transition-colors"

@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Instagram, Linkedin, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, Instagram, Linkedin, ShieldCheck } from 'lucide-react';
 import { BRAND_CONTACT } from '@/lib/data';
 import { EditorialDivider } from './SparkleAccent';
 
@@ -84,15 +84,6 @@ export function Footer() {
             </ul>
 
             <div className="pt-2 flex items-center gap-3">
-              <a
-                href={`https://wa.me/${BRAND_CONTACT.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Cashmere Events"
-                className="p-2 border border-emerald-border hover:border-cashmere-blush text-ivory hover:text-cashmere-blush transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-              </a>
               <a
                 href={BRAND_CONTACT.instagram}
                 target="_blank"

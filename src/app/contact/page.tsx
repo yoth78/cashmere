@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Clock, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { BRAND_CONTACT } from '@/lib/data';
 import { ContactFormClient } from '@/components/ContactFormClient';
 import { SectionEyebrow } from '@/components/SparkleAccent';
@@ -8,13 +8,10 @@ import { SectionEyebrow } from '@/components/SparkleAccent';
 export const metadata: Metadata = {
   title: 'Contact Cashmere Events Addis Ababa',
   description:
-    'Contact Cashmere Events in Addis Ababa, Ethiopia via WhatsApp, phone (+251 983 344 761), email, or our corporate inquiry form.',
+    'Contact Cashmere Events in Addis Ababa, Ethiopia by phone (+251 983 344 761), email, or our corporate inquiry form.',
 };
 
 export default function ContactPage() {
-  const whatsappHref = `https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Cashmere Events, we would like to discuss a corporate event.'
-  )}`;
 
   return (
     <div className="bg-ivory">
@@ -26,8 +23,8 @@ export default function ContactPage() {
               Connect With Our Addis Ababa Desk
             </h1>
             <p className="text-base text-ivory/80 leading-relaxed">
-              Reach Christina Mishell and the Cashmere Events corporate planning unit by WhatsApp,
-              phone, email, or the inquiry form below.
+              Reach Christina Mishell and the Cashmere Events corporate planning unit by phone,
+              email, or the inquiry form below.
             </p>
           </div>
         </div>
@@ -70,16 +67,6 @@ export default function ContactPage() {
                   <span className="text-ivory/85">{BRAND_CONTACT.businessHours}</span>
                 </div>
               </div>
-
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-glint w-full inline-flex items-center justify-center gap-2 bg-cashmere-blush text-emerald-brand hover:bg-cashmere-blushHover py-3.5 text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Click-to-Chat</span>
-              </a>
 
               <div className="pt-4 border-t border-emerald-border/60 flex items-center gap-4 text-xs">
                 <a

@@ -4,7 +4,6 @@ import './globals.css';
 import { LanguageProvider } from '@/components/LanguageContext';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { BRAND_CONTACT } from '@/lib/data';
 
 const cormorant = Cormorant_Garamond({
@@ -99,7 +98,6 @@ export default function RootLayout({
           <Navbar />
           <main className="relative flex-1 pt-24 sm:pt-28">{children}</main>
           <Footer />
-          <FloatingWhatsApp />
         </LanguageProvider>
       </body>
     </html>

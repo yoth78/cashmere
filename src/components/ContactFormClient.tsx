@@ -98,7 +98,7 @@ export function ContactFormClient() {
         </div>
         <div>
           <label className="block text-xs uppercase tracking-[0.16em] font-semibold text-emerald-brand mb-1.5">
-            Phone / WhatsApp *
+            Phone *
           </label>
           <input
             type="tel"

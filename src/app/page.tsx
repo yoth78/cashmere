@@ -6,7 +6,6 @@ import {
   Briefcase,
   Check,
   Compass,
-  MessageCircle,
   Mic2,
   Sparkles,
   Users,
@@ -41,9 +40,6 @@ export default function HomePage() {
   const portfolioItems = listPortfolioItems().slice(0, 4);
   const faqPreview = CORPORATE_FAQS.slice(0, 5);
 
-  const whatsappHref = `https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Cashmere Events, let us plan our next corporate event in Ethiopia.'
-  )}`;
 
   const processSteps = [
     {
@@ -261,14 +257,14 @@ export default function HomePage() {
             <div className="max-w-2xl space-y-3">
               <SectionEyebrow label="Structured Corporate Tiers" />
               <h2 className="font-serif text-3xl sm:text-5xl text-emerald-brand">
-                Transparent Packages Built in ETB
+                Event Packages Tailored to Your Organization
               </h2>
             </div>
             <Link
               href="/packages"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-emerald-brand hover:text-cashmere-bronze border-b border-emerald-brand pb-1 self-start md:self-auto"
             >
-              <span>View Packages & ETB Estimator</span>
+              <span>View All Packages</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -291,14 +287,7 @@ export default function HomePage() {
                   >
                     {pkg.tier} · {pkg.guestCapacity}
                   </p>
-                  <h3 className="font-serif text-2xl mb-2">{pkg.name}</h3>
-                  <p
-                    className={`text-sm font-semibold mb-4 ${
-                      pkg.featured ? 'text-cashmere-blush' : 'text-emerald-brand'
-                    }`}
-                  >
-                    {pkg.priceRangeLabel}
-                  </p>
+                  <h3 className="font-serif text-2xl mb-4">{pkg.name}</h3>
                   <EditorialDivider dark={pkg.featured} className="my-4" />
                   <ul className="space-y-2.5 text-xs leading-relaxed">
                     {pkg.deliverables.slice(0, 4).map((d) => (
@@ -322,7 +311,7 @@ export default function HomePage() {
                       : 'border border-emerald-brand text-emerald-brand hover:bg-emerald-brand hover:text-ivory'
                   }`}
                 >
-                  Customize & Estimate
+                  Learn More
                 </Link>
               </div>
             ))}
@@ -398,26 +387,16 @@ export default function HomePage() {
               Let’s Plan Your Next Corporate Event
             </h2>
             <p className="text-sm sm:text-base text-ivory/80 max-w-xl mx-auto leading-relaxed">
-              Speak directly with our Addis Ababa planning team via WhatsApp for rapid
-              availability checks, or complete our structured corporate booking brief.
+              Share your event brief through our structured booking form and our Addis Ababa
+              planning team will follow up to schedule a consultation.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-glint inline-flex items-center gap-2.5 bg-cashmere-blush text-emerald-brand hover:bg-cashmere-blushHover px-7 py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp First ({BRAND_CONTACT.phoneDisplay})</span>
-              </a>
-
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-2.5 border border-cashmere-blush/60 text-ivory hover:border-cashmere-blush hover:text-cashmere-blush px-7 py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
+                className="btn-glint inline-flex items-center gap-2.5 bg-cashmere-blush text-emerald-brand hover:bg-cashmere-blushHover px-7 py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
               >
-                <span>Open Multi-Step Booking</span>
+                <span>Book a Consultation</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

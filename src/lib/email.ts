@@ -80,7 +80,7 @@ export async function dispatchBookingEmails(booking: BookingRecord) {
     `Reference: ${booking.reference_code}`,
     `Company: ${booking.company_name}`,
     `Contact Person: ${booking.contact_person}`,
-    `Phone / WhatsApp: ${booking.phone}`,
+    `Phone: ${booking.phone}`,
     `Email: ${booking.email || 'Not provided'}`,
     `Event Type: ${booking.event_type}`,
     `Planning Scope: ${booking.planning_scope}`,
@@ -140,7 +140,7 @@ export async function dispatchBookingEmails(booking: BookingRecord) {
       ``,
       `Next Steps:`,
       `1. Our executive planning team reviews your brief within 24 business hours.`,
-      `2. We will reach out via phone/WhatsApp (${BRAND_CONTACT.phoneDisplay}) or email to schedule a discovery consultation.`,
+      `2. We will reach out by phone (${BRAND_CONTACT.phoneDisplay}) or email to schedule a discovery consultation.`,
       `3. Following consultation, you will receive a tailored proposal and ETB budget breakdown.`,
       ``,
       `Warm regards,`,
@@ -168,7 +168,7 @@ export async function dispatchBookingEmails(booking: BookingRecord) {
             <strong>Next Steps:</strong> Christina Mishell and our corporate production team will contact you within 24 business hours to align on objectives and prepare a tailored ETB proposal.
           </p>
           <p style="font-family:sans-serif; font-size:12px; color:#8A5A3C; margin-top:24px;">
-            Direct Line / WhatsApp: ${BRAND_CONTACT.phoneDisplay} · ${BRAND_CONTACT.email}
+            Direct Line: ${BRAND_CONTACT.phoneDisplay} · ${BRAND_CONTACT.email}
           </p>
         </div>
       </div>

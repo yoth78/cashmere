@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MessageCircle, CalendarCheck } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import { BRAND_CONTACT, CORPORATE_FAQS } from '@/lib/data';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { SectionEyebrow } from '@/components/SparkleAccent';
@@ -13,9 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function FaqPage() {
-  const whatsappHref = `https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Cashmere Events, I have a question regarding corporate event planning.'
-  )}`;
 
   return (
     <div className="bg-ivory">
@@ -42,19 +39,10 @@ export default function FaqPage() {
                 Need a custom procurement or technical clarification?
               </h2>
               <p className="text-sm text-ink-body mt-1">
-                Reach our Addis Ababa desk directly on WhatsApp or submit a consultation brief.
+                Reach our Addis Ababa desk by submitting a consultation brief.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-emerald-brand text-emerald-brand hover:bg-emerald-brand hover:text-ivory px-5 py-3 text-xs uppercase tracking-[0.16em] font-semibold transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
               <Link
                 href="/booking"
                 className="inline-flex items-center gap-2 bg-emerald-brand text-ivory hover:bg-emerald-deep px-5 py-3 text-xs uppercase tracking-[0.16em] font-semibold transition-colors"
