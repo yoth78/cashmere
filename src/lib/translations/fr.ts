@@ -10,7 +10,7 @@ const text: Record<string, string> = {
   "About": "À propos",
   "FAQ": "FAQ",
   "Contact": "Contact",
-  "Book a Consultation": "Réserver une consultation",
+  "Book a Consultation": "Prendre rendez-vous",
   "Corporate, Institutional & Signature Events": "Événements d’entreprise, institutionnels et signature",
   "Unforgettable Experiences": "Des expériences inoubliables",
   "Strategy and Impact Led Events Across Ethiopia.": "Des événements guidés par la stratégie et l’impact, partout en Éthiopie.",

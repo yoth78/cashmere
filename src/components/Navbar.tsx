@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, CalendarCheck } from 'lucide-react';
@@ -11,6 +11,44 @@ export function Navbar() {
   const pathname = usePathname();
   const { lang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Switches to the compact (☰) layout when the full menu doesn't fit, e.g. longer words in another language.
+  const [compact, setCompact] = useState(false);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Try the full layout again whenever the language or window width changes.
+  useEffect(() => {
+    setCompact(false);
+  }, [lang]);
+  useEffect(() => {
+    const reset = () => setCompact(false);
+    window.addEventListener('resize', reset);
+    return () => window.removeEventListener('resize', reset);
+  }, []);
+
+  // While the full layout is showing, fall back to compact if anything overflows
+  // (re-checked when translated text is swapped in).
+  useEffect(() => {
+    if (compact) return;
+    const row = rowRef.current;
+    const nav = navRef.current;
+    if (!row || !nav) return;
+    const check = () => {
+      if (getComputedStyle(nav).display === 'none') return;
+      if (row.scrollWidth > row.clientWidth + 1 || nav.scrollWidth > nav.clientWidth + 1) {
+        setCompact(true);
+      }
+    };
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(row, { subtree: true, childList: true, characterData: true });
+    const ro = new ResizeObserver(check);
+    ro.observe(row);
+    return () => {
+      mo.disconnect();
+      ro.disconnect();
+    };
+  }, [compact, lang]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -38,7 +76,10 @@ export function Navbar() {
             : 'bg-ivory/95 backdrop-blur-md border-b border-cashmere-sand/50 text-emerald-brand shadow-sm'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-24 sm:h-28 flex items-center justify-between gap-4">
+        <div
+          ref={rowRef}
+          className="max-w-7xl mx-auto px-5 sm:px-8 h-24 sm:h-28 flex items-center justify-between gap-4"
+        >
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="Cashmere Events Home">
             <img
@@ -48,12 +89,16 @@ export function Navbar() {
                   : '/images/brand/cashmere-logo-dark.png'
               }
               alt="Cashmere Events"
-              className="h-14 sm:h-[72px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-14 sm:h-[72px] xl:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 ml-6" aria-label="Primary Navigation">
+          <nav
+            ref={navRef}
+            className={`${compact ? 'hidden' : 'hidden xl:flex'} flex-1 min-w-0 items-center justify-evenly gap-4 mx-6`}
+            aria-label="Primary Navigation"
+          >
             {navLinks.map((item) => {
               const active =
                 item.href === '/'
@@ -63,7 +108,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative text-[14px] xl:text-[15px] tracking-[0.05em] whitespace-nowrap uppercase font-semibold transition-colors duration-200 py-1 ${
+                  className={`relative text-[13px] tracking-[0.04em] whitespace-nowrap uppercase font-semibold transition-colors duration-200 py-1 ${
                     active
                       ? isHomeTop
                         ? 'text-cashmere-blush'
@@ -87,7 +132,7 @@ export function Navbar() {
           </nav>
 
           {/* Right controls: Language switcher + Book CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className={`${compact ? 'hidden' : 'hidden xl:flex'} shrink-0 items-center gap-6`}>
             <LanguageMenu dark={isHomeTop} />
 
             <Link
@@ -104,7 +149,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="flex lg:hidden items-center gap-3">
+          <div className={`${compact ? 'flex' : 'flex xl:hidden'} items-center gap-3`}>
             <LanguageMenu dark={isHomeTop} />
             <button
               type="button"
@@ -119,7 +164,7 @@ export function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden bg-emerald-brand text-ivory border-t border-emerald-border px-6 py-6 space-y-4">
+          <div className={`${compact ? '' : 'xl:hidden'} bg-emerald-brand text-ivory border-t border-emerald-border px-6 py-6 space-y-4`}>
             <div className="grid grid-cols-2 gap-3">
               {navLinks.map((item) => (
                 <Link
