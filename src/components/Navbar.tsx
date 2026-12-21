@@ -132,7 +132,7 @@ export function Navbar() {
           </nav>
 
           {/* Right controls: Language switcher + Book CTA */}
-          <div className={`${compact ? 'hidden' : 'hidden xl:flex'} shrink-0 items-center gap-6`}>
+          <div className={`${compact ? 'hidden' : 'hidden xl:flex'} shrink-0 items-center gap-10`}>
             <LanguageMenu dark={isHomeTop} />
 
             <Link
