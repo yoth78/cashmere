@@ -20,7 +20,7 @@ export default function BookingPage() {
           </h1>
           <p className="text-sm sm:text-base text-ivory/80 mt-3 max-w-2xl">
             Complete the five-step brief below to reserve consultation priority and receive a
-            structured ETB proposal tailored to your organization.
+            structured proposal tailored to your organization.
           </p>
         </div>
       </section>

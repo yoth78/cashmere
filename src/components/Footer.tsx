@@ -37,7 +37,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-ivory/80">
               <li><Link href="/services" className="hover:text-cashmere-blush transition-colors">Services</Link></li>
               <li><Link href="/portfolio" className="hover:text-cashmere-blush transition-colors">Portfolio</Link></li>
-              <li><Link href="/packages" className="hover:text-cashmere-blush transition-colors">Packages & ETB Estimator</Link></li>
+              <li><Link href="/packages" className="hover:text-cashmere-blush transition-colors">Packages</Link></li>
               <li><Link href="/about" className="hover:text-cashmere-blush transition-colors">About Us</Link></li>
               <li><Link href="/faq" className="hover:text-cashmere-blush transition-colors">Corporate FAQ</Link></li>
               <li><Link href="/booking" className="hover:text-cashmere-blush transition-colors">Book Consultation</Link></li>

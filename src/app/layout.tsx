@@ -78,7 +78,6 @@ export default function RootLayout({
       addressCountry: 'ET',
     },
     areaServed: ['Addis Ababa', 'Adama', 'Bishoftu', 'Hawassa', 'Bahir Dar', 'Ethiopia'],
-    priceRange: 'ETB 95,000 - ETB 1,400,000+',
     founder: {
       '@type': 'Person',
       name: BRAND_CONTACT.founder,

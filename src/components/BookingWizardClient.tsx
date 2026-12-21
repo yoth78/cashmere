@@ -233,13 +233,6 @@ export function BookingWizardClient() {
                       }`}
                     >
                       <span className="block font-serif text-xl">{svc.title}</span>
-                      <span
-                        className={`block text-[11px] mt-1 ${
-                          selected ? 'text-cashmere-blush' : 'text-ink-muted'
-                        }`}
-                      >
-                        {svc.defaultPriceRange}
-                      </span>
                     </button>
                   );
                 })}
@@ -276,7 +269,7 @@ export function BookingWizardClient() {
                   <option value="Custom / To Be Advised">Custom / To Be Advised</option>
                   {CORPORATE_PACKAGES.map((pkg) => (
                     <option key={pkg.id} value={pkg.name}>
-                      {pkg.name} ({pkg.priceRangeLabel})
+                      {pkg.name}
                     </option>
                   ))}
                 </select>
@@ -521,7 +514,7 @@ export function BookingWizardClient() {
                 rows={4}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Share keynote speaker requirements, interpretation needs, branding deliverables, or target ETB budget..."
+                placeholder="Share keynote speaker requirements, interpretation needs, branding deliverables, or target budget..."
                 className="w-full bg-ivory border border-cashmere-sand px-4 py-3 text-sm text-emerald-brand focus:outline-none focus:border-emerald-brand"
               />
             </div>
@@ -590,7 +583,7 @@ export function BookingWizardClient() {
               </p>
               <p>1. Christina Mishell & our planning unit review your brief within 24 business hours.</p>
               <p>2. We connect by phone or email to align on venue options and production scope.</p>
-              <p>3. You receive a tailored corporate proposal and transparent ETB budget schedule.</p>
+              <p>3. You receive a tailored corporate proposal and transparent budget.</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
