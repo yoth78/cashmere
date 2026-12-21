@@ -9,7 +9,7 @@ import { SectionEyebrow } from '@/components/SparkleAccent';
 export const metadata: Metadata = {
   title: 'Corporate Event Planning FAQ',
   description:
-    'Frequently asked questions about corporate event pricing in ETB, planning timelines, payment terms, rescheduling, and scope changes with Cashmere Events Ethiopia.',
+    'Frequently asked questions about corporate event pricing, planning timelines, payment terms, rescheduling, and scope changes with Cashmere Events Ethiopia.',
 };
 
 export default function FaqPage() {
@@ -23,7 +23,7 @@ export default function FaqPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-base text-ivory/80 mt-4 leading-relaxed">
-            Clear answers on corporate scope, ETB budgeting, procurement timelines, payment
+            Clear answers on corporate scope, budgeting, procurement timelines, payment
             milestones, and contingency policies.
           </p>
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { CalendarCheck, Check, Info } from 'lucide-react';
 import { CORE_SERVICES, ESTIMATOR_SERVICES, ETHIOPIAN_CITIES } from '@/lib/data';
@@ -21,34 +21,12 @@ export function PackageEstimatorClient() {
     );
   };
 
-  const estimate = useMemo(() => {
-    const baseService = CORE_SERVICES.find((s) => s.title === eventType) || CORE_SERVICES[0];
-    const cityObj = ETHIOPIAN_CITIES.find((c) => c.id === cityId) || ETHIOPIAN_CITIES[0];
-
-    const baseManagement = Math.round(baseService.startingEtb * 0.45);
-    const guestScaleFee = guestCount * 1150;
-    const addOnsSum = ESTIMATOR_SERVICES.filter((s) => selectedServices.includes(s.id)).reduce(
-      (sum, item) => sum + item.costEtb,
-      0
-    );
-
-    const rawTotal = Math.round((baseManagement + guestScaleFee + addOnsSum) * cityObj.multiplier);
-    const minRange = Math.round(rawTotal * 0.92 / 1000) * 1000;
-    const maxRange = Math.round(rawTotal * 1.15 / 1000) * 1000;
-
-    return {
-      cityName: cityObj.name,
-      rawTotal,
-      minRange,
-      maxRange,
-    };
-  }, [eventType, guestCount, cityId, selectedServices]);
+  const cityName = (ETHIOPIAN_CITIES.find((c) => c.id === cityId) || ETHIOPIAN_CITIES[0]).name;
 
   const bookingQuery = new URLSearchParams({
     eventType,
-    city: estimate.cityName,
+    city: cityName,
     guests: String(guestCount),
-    budget: String(estimate.rawTotal),
     services: ESTIMATOR_SERVICES.filter((s) => selectedServices.includes(s.id))
       .map((s) => s.label)
       .join(','),
@@ -60,7 +38,7 @@ export function PackageEstimatorClient() {
       <div className="lg:col-span-7 p-8 sm:p-10 space-y-7">
         <div>
           <span className="text-[11px] uppercase tracking-[0.22em] text-cashmere-bronze font-semibold">
-            Interactive ETB Calculator
+            Package Builder
           </span>
           <h3 className="font-serif text-3xl text-emerald-brand mt-1">
             Build Your Corporate Package
@@ -154,12 +132,7 @@ export function PackageEstimatorClient() {
                   >
                     {checked && <Check className="w-3 h-3" />}
                   </span>
-                  <span>
-                    <span className="block font-medium">{svc.label}</span>
-                    <span className={checked ? 'text-cashmere-blush text-[11px]' : 'text-ink-muted text-[11px]'}>
-                      +ETB {svc.costEtb.toLocaleString()}
-                    </span>
-                  </span>
+                  <span className="font-medium">{svc.label}</span>
                 </button>
               );
             })}
@@ -167,19 +140,14 @@ export function PackageEstimatorClient() {
         </div>
       </div>
 
-      {/* Live ETB Estimate Summary */}
+      {/* Package Summary */}
       <div className="lg:col-span-5 bg-emerald-brand text-ivory p-8 sm:p-10 flex flex-col justify-between">
         <div className="space-y-6">
           <div>
             <span className="text-[11px] uppercase tracking-[0.24em] text-cashmere-blush font-semibold">
-              Instant ETB Estimate
+              Your Package Summary
             </span>
-            <p className="font-serif text-4xl sm:text-5xl text-ivory mt-3">
-              ETB {estimate.minRange.toLocaleString()}
-              <span className="block text-xl sm:text-2xl text-cashmere-blush mt-1">
-                – ETB {estimate.maxRange.toLocaleString()}
-              </span>
-            </p>
+            <p className="font-serif text-3xl sm:text-4xl text-ivory mt-3 leading-tight">{eventType}</p>
           </div>
 
           <div className="border-t border-emerald-border/60 pt-5 space-y-2.5 text-xs text-ivory/85">
@@ -193,7 +161,7 @@ export function PackageEstimatorClient() {
             </div>
             <div className="flex justify-between">
               <span>City Location:</span>
-              <strong className="text-ivory">{estimate.cityName}</strong>
+              <strong className="text-ivory">{cityName}</strong>
             </div>
             <div className="flex justify-between">
               <span>Selected Modules:</span>
@@ -204,8 +172,8 @@ export function PackageEstimatorClient() {
           <div className="bg-emerald-deep/70 border border-emerald-border p-4 flex items-start gap-2.5 text-xs text-ivory/80 leading-relaxed">
             <Info className="w-4 h-4 text-cashmere-blush shrink-0 mt-0.5" />
             <span>
-              <strong>Disclaimer:</strong> Final pricing confirmed after consultation based on
-              venue selection, technical rider, and exact hospitality specifications.
+              <strong>Note:</strong> Our team reviews your selections and prepares a tailored
+              proposal after your consultation.
             </span>
           </div>
         </div>
@@ -216,7 +184,7 @@ export function PackageEstimatorClient() {
             className="btn-glint w-full inline-flex items-center justify-center gap-2 bg-cashmere-blush text-emerald-brand hover:bg-cashmere-blushHover py-4 text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
           >
             <CalendarCheck className="w-4 h-4" />
-            <span>Lock This Estimate in Booking</span>
+            <span>Send This Package to Booking</span>
           </Link>
         </div>
       </div>

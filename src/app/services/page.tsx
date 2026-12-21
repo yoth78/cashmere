@@ -17,7 +17,6 @@ import {
   PLANNING_SCOPES,
   THIRTEEN_CAPABILITIES,
 } from '@/lib/data';
-import { getServicePrices } from '@/lib/db';
 import { EditorialDivider, SectionEyebrow } from '@/components/SparkleAccent';
 
 export const dynamic = 'force-dynamic';
@@ -38,7 +37,6 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
 };
 
 export default function ServicesPage() {
-  const dynamicPrices = getServicePrices();
 
   return (
     <div className="bg-ivory">
@@ -71,7 +69,6 @@ export default function ServicesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {CORE_SERVICES.map((service) => {
-              const priceLabel = dynamicPrices[service.id] || service.defaultPriceRange;
               return (
                 <div
                   key={service.id}
@@ -79,17 +76,9 @@ export default function ServicesPage() {
                   className="bg-ivory-card border border-cashmere-sand/60 p-8 sm:p-10 shadow-card flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-4 mb-6">
+                    <div className="mb-6">
                       <div className="w-12 h-12 flex items-center justify-center bg-emerald-brand text-cashmere-blush">
                         {SERVICE_ICONS[service.iconName] || <Sparkles className="w-5 h-5" />}
-                      </div>
-                      <div className="text-right">
-                        <span className="block text-[10px] uppercase tracking-[0.22em] text-ink-muted">
-                          Starting Range
-                        </span>
-                        <span className="text-sm font-semibold text-cashmere-bronze">
-                          {priceLabel}
-                        </span>
                       </div>
                     </div>
 
@@ -127,7 +116,7 @@ export default function ServicesPage() {
                       href="/packages"
                       className="text-xs uppercase tracking-[0.16em] font-semibold text-cashmere-bronze hover:text-emerald-brand inline-flex items-center gap-1"
                     >
-                      <span>Estimate Cost</span>
+                      <span>View Packages</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

@@ -602,9 +602,9 @@ export const CORPORATE_FAQS: FaqItem[] = [
   {
     id: 'faq-2',
     category: 'Pricing & Budgeting',
-    question: 'How is pricing structured in ETB and when do we receive a formal quote?',
+    question: 'How is pricing structured and when do we receive a formal quote?',
     answer:
-      'Pricing depends on event format, guest count, city, venue tier, and technical production scope (such as multi-camera live switching or custom staging). You can use our Build Your Package Estimator for an instant ETB ballpark, and we issue a transparent, line-item ETB proposal within 48 hours of your discovery consultation.',
+      'Pricing depends on event format, guest count, city, venue tier, and technical production scope (such as multi-camera live switching or custom staging). We share a transparent, line-item proposal within 48 hours of your discovery consultation.',
   },
   {
     id: 'faq-3',
@@ -632,7 +632,7 @@ export const CORPORATE_FAQS: FaqItem[] = [
     category: 'Scope Changes',
     question: 'Can we adjust guest counts, AV requirements, or planning scope after booking?',
     answer:
-      'Yes. Scope adjustments—such as adding live switching, extra breakout rooms, multilingual MCs, or increased guest capacity—are documented via a concise Change Order with updated ETB pricing and timeline impact before execution, ensuring full budget control.',
+      'Yes. Scope adjustments—such as adding live switching, extra breakout rooms, multilingual MCs, or increased guest capacity—are documented via a concise Change Order with updated pricing and timeline impact before execution, ensuring full budget control.',
   },
 ];
 

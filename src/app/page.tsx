@@ -45,7 +45,7 @@ export default function HomePage() {
     {
       num: '01',
       title: 'Discovery',
-      desc: 'We align on corporate objectives, stakeholder protocol, audience profile, and ETB budget parameters.',
+      desc: 'We align on corporate objectives, stakeholder protocol, audience profile, and budget parameters.',
     },
     {
       num: '02',

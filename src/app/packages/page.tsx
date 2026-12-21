@@ -7,9 +7,9 @@ import { EditorialDivider, SectionEyebrow } from '@/components/SparkleAccent';
 import { PackageEstimatorClient } from '@/components/PackageEstimatorClient';
 
 export const metadata: Metadata = {
-  title: 'Corporate Event Packages & ETB Estimator',
+  title: 'Corporate Event Packages',
   description:
-    'Transparent corporate event planning tiers in Ethiopia with an interactive ETB budget estimator for launches, conferences, workshops, and briefings.',
+    'Structured corporate event packages in Ethiopia for launches, conferences, workshops, and briefings, with a package builder to share your exact scope.',
 };
 
 export default function PackagesPage() {
@@ -18,13 +18,13 @@ export default function PackagesPage() {
       <section className="bg-emerald-brand text-ivory py-20 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl space-y-4">
-            <SectionEyebrow label="Corporate Packages & Pricing (ETB)" dark />
+            <SectionEyebrow label="Corporate Packages" dark />
             <h1 className="font-serif text-4xl sm:text-6xl leading-tight">
-              Structured Tiers & Instant ETB Scope Estimator
+              Structured Event Packages for Your Organization
             </h1>
             <p className="text-base sm:text-lg text-ivory/80 leading-relaxed">
-              Every engagement is quoted transparently in Ethiopian Birr (ETB) with formal
-              corporate invoicing. Start from a proven tier or model your exact scope below.
+              Start from a proven package or build your exact scope below, and our team will
+              prepare a tailored proposal after your consultation.
             </p>
           </div>
         </div>
@@ -61,18 +61,11 @@ export default function PackagesPage() {
 
                   <h2 className="font-serif text-3xl sm:text-4xl mb-2">{pkg.name}</h2>
                   <p
-                    className={`text-sm mb-4 ${
+                    className={`text-sm ${
                       pkg.featured ? 'text-ivory/80' : 'text-ink-body'
                     }`}
                   >
                     {pkg.tagline}
-                  </p>
-                  <p
-                    className={`text-xl font-semibold ${
-                      pkg.featured ? 'text-cashmere-blush' : 'text-emerald-brand'
-                    }`}
-                  >
-                    {pkg.priceRangeLabel}
                   </p>
 
                   <EditorialDivider dark={pkg.featured} className="my-6" />
