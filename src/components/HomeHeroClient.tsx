@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { CalendarCheck, ImageIcon } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 import { SparkleGlint } from './SparkleAccent';
 
@@ -24,7 +24,7 @@ export function HomeHeroClient() {
       {/* Subtle architectural frame lines inspired by the Company Profile cover */}
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-24 sm:py-28 lg:py-36 lg:min-h-[78vh] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-7 animate-fadeUp">
+          <div className="lg:col-span-9 space-y-7 animate-fadeUp">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-emerald-border bg-emerald-deep/60 text-cashmere-blush text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em]">
               <SparkleGlint tone="blush" className="w-2.5 h-2.5" animate />
               <span>{t.corporateBadge}</span>
@@ -52,32 +52,17 @@ export function HomeHeroClient() {
                 <span>{t.bookCta}</span>
               </Link>
             </div>
-          </div>
 
-          {/* Asymmetrical Editorial Photo Collage */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative border border-emerald-border/70 p-3 bg-emerald-deep/40 backdrop-blur-sm">
-              {/* Placeholder frame: photo to be supplied by Cashmere */}
-              <div
-                className="w-full aspect-[4/5] border border-dashed border-cashmere-blush/40 bg-emerald-deep/50 flex flex-col items-center justify-center gap-3 text-cashmere-blush/60"
-                aria-label="Image coming soon"
-              >
-                <ImageIcon className="w-10 h-10" strokeWidth={1.25} />
-                <span className="text-xs uppercase tracking-[0.22em]">Image coming soon</span>
-              </div>
-              <div className="absolute -bottom-6 -left-6 hidden sm:block w-64 bg-ivory text-emerald-brand p-4 shadow-editorial border border-cashmere-sand">
-                <p className="text-xs uppercase tracking-[0.2em] text-cashmere-bronze font-semibold mb-1.5">
-                  Addis Ababa · Ethiopia
-                </p>
-                <p className="font-serif text-xl font-semibold leading-snug">
-                  Trusted by IBM, Jetour & Embassies
-                </p>
-                <p className="text-xs text-ink-muted mt-1.5 leading-snug">
-                  Previously delivered for USAID and KOICA
-                </p>
-              </div>
+            <div className="pt-4 border-t border-emerald-border/50 max-w-xl">
+              <p className="font-serif text-xl sm:text-2xl text-ivory">
+                Trusted by IBM, Jetour &amp; Embassies
+              </p>
+              <p className="text-sm text-ivory/70 mt-1">
+                Previously delivered for USAID and KOICA
+              </p>
             </div>
           </div>
+
         </div>
       </div>
     </section>
