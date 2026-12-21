@@ -746,7 +746,6 @@ export const UI_TRANSLATIONS = {
     heroSub:
       'ከምርት ማስጀመሪያዎች እና ዲፕሎማሲያዊ ስብሰባዎች እስከ የድርጅት ወርክሾፖች ድረስ፣ ካሽሚር ኢቨንትስ በአዲስ አበባ እና በመላው ኢትዮጵያ ከፍተኛ ደረጃ ያላቸው ዝግጅቶችን ያዘጋጃል።',
     whatsappCta: 'በዋትስአፕ ያግኙን',
-    amharicNotice:
-      'Amharic preview active — full bilingual Amharic copy can be expanded from Admin Settings.',
+    amharicNotice: '',
   },
 } as const;

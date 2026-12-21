@@ -188,7 +188,7 @@ export function Navbar() {
           </div>
         )}
       </header>
-      {lang === 'am' && (
+      {lang === 'am' && t.amharicNotice && (
         <div className="absolute top-24 sm:top-28 inset-x-0 z-40 bg-cashmere-blush/95 text-emerald-brand text-[11px] text-center py-1 px-4 border-b border-cashmere-sand">
           {t.amharicNotice}
         </div>

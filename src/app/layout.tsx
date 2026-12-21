@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  Noto_Sans_Ethiopic,
+  Noto_Serif_Ethiopic,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageContext';
+import { AmharicTranslator } from '@/components/AmharicTranslator';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { BRAND_CONTACT } from '@/lib/data';
@@ -18,6 +24,23 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
   display: 'swap',
+});
+
+// Ethiopic fonts for the Amharic version (only downloaded when Amharic text is on screen).
+const notoSansEthiopic = Noto_Sans_Ethiopic({
+  subsets: ['ethiopic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ethiopic-sans',
+  display: 'swap',
+  preload: false,
+});
+
+const notoSerifEthiopic = Noto_Serif_Ethiopic({
+  subsets: ['ethiopic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ethiopic-serif',
+  display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -87,13 +110,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable} ${notoSansEthiopic.variable} ${notoSerifEthiopic.variable}`}>
       <body className="min-h-screen flex flex-col bg-ivory text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <LanguageProvider>
+          <AmharicTranslator />
           <Navbar />
           <main className="relative flex-1 pt-24 sm:pt-28">{children}</main>
           <Footer />

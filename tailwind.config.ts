@@ -34,8 +34,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
-        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-cormorant)', 'var(--font-ethiopic-serif)', 'Georgia', 'serif'],
+        sans: ['var(--font-jakarta)', 'var(--font-ethiopic-sans)', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         editorial: '0 20px 50px -15px rgba(18, 63, 60, 0.08)',

@@ -106,3 +106,8 @@ h1, h2, h3, .font-editorial {
 ::-webkit-scrollbar-thumb:hover {
   background: #123F3C;
 }
+
+/* Amharic mode: Ethiopic script reads poorly with wide letter-spacing, so tighten it. */
+html[lang='am'] [class*='tracking-'] {
+  letter-spacing: 0.01em !important;
+}
