@@ -179,18 +179,28 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
-            {portfolioItems.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14">
+            {portfolioItems.map((item, idx) => {
+              // Featured case study spans the full row; the rest sit three across on desktop.
+              // On tablets (2 columns) the last of three spans the row so no card is left on its own.
+              const spanLastOnTablet = idx === portfolioItems.length - 1 && (portfolioItems.length - 1) % 2 === 1;
+              return (
               <Link
                 key={item.id}
                 href={`/portfolio/${item.slug}`}
                 className={`group bg-ivory-card border border-cashmere-sand/60 overflow-hidden shadow-card hover:shadow-editorial transition-all duration-300 ${
-                  idx === 0 ? 'md:col-span-2 grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col'
+                  idx === 0
+                    ? 'md:col-span-2 lg:col-span-3 grid grid-cols-1 lg:grid-cols-12'
+                    : `flex flex-col ${spanLastOnTablet ? 'md:col-span-2 lg:col-span-1' : ''}`
                 }`}
               >
                 <div
                   className={`overflow-hidden bg-emerald-brand ${
-                    idx === 0 ? 'lg:col-span-7 aspect-[16/10] lg:aspect-auto' : 'aspect-[16/10]'
+                    idx === 0
+                      ? 'lg:col-span-7 aspect-[16/10] lg:aspect-auto'
+                      : spanLastOnTablet
+                        ? 'aspect-[16/10] md:aspect-[21/9] lg:aspect-[16/10]'
+                        : 'aspect-[16/10]'
                   }`}
                 >
                   <img
@@ -209,7 +219,11 @@ export default function HomePage() {
                       <span>{item.category}</span>
                       <span>{item.city}</span>
                     </div>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-emerald-brand group-hover:text-cashmere-bronze transition-colors mb-3">
+                    <h3
+                      className={`font-serif text-emerald-brand group-hover:text-cashmere-bronze transition-colors mb-3 leading-snug ${
+                        idx === 0 ? 'text-2xl sm:text-3xl lg:text-4xl' : 'text-2xl'
+                      }`}
+                    >
                       {item.title}
                     </h3>
                     <p className="text-sm text-ink-body leading-relaxed line-clamp-3">
@@ -217,7 +231,13 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-cashmere-sand/40 flex items-center justify-between text-xs">
+                  <div
+                    className={`mt-6 pt-4 border-t border-cashmere-sand/40 flex text-xs ${
+                      idx === 0
+                        ? 'flex-wrap items-center justify-between gap-x-4 gap-y-2'
+                        : 'flex-col items-start gap-2.5'
+                    }`}
+                  >
                     <span className="text-ink-muted">Client: <strong className="text-emerald-brand">{item.client}</strong></span>
                     <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-emerald-brand">
                       <span>Case Study</span>
@@ -226,7 +246,8 @@ export default function HomePage() {
                   </div>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
 
           {/* Pull-ready Instagram & TikTok section */}
