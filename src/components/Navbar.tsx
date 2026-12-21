@@ -9,15 +9,7 @@ import { useLanguage } from './LanguageContext';
 export function Navbar() {
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -33,18 +25,19 @@ export function Navbar() {
     { href: '/contact', label: t.navContact },
   ];
 
-  const isHomeTop = pathname === '/' && !scrolled;
+  // Navbar is not sticky: it sits at the top of the page and scrolls away with the content.
+  const isHomeTop = pathname === '/';
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        className={`absolute top-0 inset-x-0 z-50 transition-all duration-300 ${
           isHomeTop
             ? 'bg-emerald-brand/85 backdrop-blur-md border-b border-emerald-border/40 text-ivory'
             : 'bg-ivory/95 backdrop-blur-md border-b border-cashmere-sand/50 text-emerald-brand shadow-sm'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-24 sm:h-28 flex items-center justify-between gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="Cashmere Events Home">
             <img
@@ -54,12 +47,12 @@ export function Navbar() {
                   : '/images/brand/cashmere-logo-dark.png'
               }
               alt="Cashmere Events"
-              className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-14 sm:h-[72px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 ml-6" aria-label="Primary Navigation">
             {navLinks.map((item) => {
               const active =
                 item.href === '/'
@@ -69,13 +62,13 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative text-[13px] tracking-[0.06em] uppercase font-medium transition-colors duration-200 py-1 ${
+                  className={`relative text-[14px] xl:text-[15px] tracking-[0.05em] whitespace-nowrap uppercase font-semibold transition-colors duration-200 py-1 ${
                     active
                       ? isHomeTop
                         ? 'text-cashmere-blush'
                         : 'text-cashmere-bronze'
                       : isHomeTop
-                        ? 'text-ivory/85 hover:text-cashmere-blush'
+                        ? 'text-ivory hover:text-cashmere-blush'
                         : 'text-ink-body hover:text-emerald-brand'
                   }`}
                 >
@@ -93,7 +86,7 @@ export function Navbar() {
           </nav>
 
           {/* Right controls: Language switcher + Book CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
             <div
               className={`inline-flex items-center rounded-full border p-0.5 text-[11px] font-medium ${
                 isHomeTop
@@ -134,7 +127,7 @@ export function Navbar() {
 
             <Link
               href="/booking"
-              className={`btn-glint inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 ${
+              className={`btn-glint inline-flex items-center gap-2 px-4 py-3 text-[13px] whitespace-nowrap uppercase tracking-[0.1em] font-semibold transition-all duration-300 ${
                 isHomeTop
                   ? 'bg-cashmere-blush text-emerald-brand hover:bg-cashmere-blushHover'
                   : 'bg-emerald-brand text-ivory hover:bg-emerald-deep'
@@ -164,7 +157,7 @@ export function Navbar() {
               aria-label="Toggle Menu"
               className="p-2"
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
             </button>
           </div>
         </div>
@@ -177,8 +170,8 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`py-2 text-sm tracking-wide border-b border-emerald-border/40 ${
-                    pathname === item.href ? 'text-cashmere-blush font-semibold' : 'text-ivory/85'
+                  className={`py-2.5 text-base font-medium tracking-wide border-b border-emerald-border/40 ${
+                    pathname === item.href ? 'text-cashmere-blush font-semibold' : 'text-ivory'
                   }`}
                 >
                   {item.label}
@@ -196,7 +189,7 @@ export function Navbar() {
         )}
       </header>
       {lang === 'am' && (
-        <div className="fixed top-20 inset-x-0 z-40 bg-cashmere-blush/95 text-emerald-brand text-[11px] text-center py-1 px-4 border-b border-cashmere-sand">
+        <div className="absolute top-24 sm:top-28 inset-x-0 z-40 bg-cashmere-blush/95 text-emerald-brand text-[11px] text-center py-1 px-4 border-b border-cashmere-sand">
           {t.amharicNotice}
         </div>
       )}

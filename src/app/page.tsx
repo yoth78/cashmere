@@ -17,7 +17,7 @@ import {
   CORPORATE_FAQS,
   CORPORATE_PACKAGES,
 } from '@/lib/data';
-import { getSiteStats, getSocialLinks, listPortfolioItems } from '@/lib/db';
+import { getSocialLinks, listPortfolioItems } from '@/lib/db';
 import { ClientLogoMarquee } from '@/components/ClientLogoMarquee';
 import { HomeHeroClient } from '@/components/HomeHeroClient';
 import { EditorialDivider, SectionEyebrow, SparkleGlint } from '@/components/SparkleAccent';
@@ -28,16 +28,15 @@ import { FaqAccordion } from '@/components/FaqAccordion';
 export const dynamic = 'force-dynamic';
 
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
-  Sparkles: <Sparkles className="w-5 h-5" />,
-  Award: <Award className="w-5 h-5" />,
-  Compass: <Compass className="w-5 h-5" />,
-  Briefcase: <Briefcase className="w-5 h-5" />,
-  Mic2: <Mic2 className="w-5 h-5" />,
-  Users: <Users className="w-5 h-5" />,
+  Sparkles: <Sparkles className="w-6 h-6" strokeWidth={1.75} />,
+  Award: <Award className="w-6 h-6" strokeWidth={1.75} />,
+  Compass: <Compass className="w-6 h-6" strokeWidth={1.75} />,
+  Briefcase: <Briefcase className="w-6 h-6" strokeWidth={1.75} />,
+  Mic2: <Mic2 className="w-6 h-6" strokeWidth={1.75} />,
+  Users: <Users className="w-6 h-6" strokeWidth={1.75} />,
 };
 
 export default function HomePage() {
-  const stats = getSiteStats();
   const socialLinks = getSocialLinks();
   const portfolioItems = listPortfolioItems().slice(0, 4);
   const faqPreview = CORPORATE_FAQS.slice(0, 5);
@@ -77,12 +76,11 @@ export default function HomePage() {
       {/* 2. TRUST INDICATORS / QUICK STATS */}
       <section className="bg-ivory border-b border-cashmere-sand/50">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
             {[
-              { label: 'Years of Experience', value: stats.yearsExperience },
-              { label: 'Corporate Events Delivered', value: stats.eventsDelivered },
-              { label: 'Client Satisfaction', value: stats.clientSatisfaction },
-              { label: 'Institutional & Brand Partners', value: stats.institutionalPartners },
+              { label: 'Years of Experience', value: '2+' },
+              { label: 'Institutional & Brand Partners', value: '25+' },
+              { label: 'Signature Events', value: '10+' },
             ].map((stat) => (
               <div key={stat.label} className="border-l border-cashmere-sand pl-5">
                 <p className="font-serif text-4xl sm:text-5xl text-emerald-brand font-medium">
@@ -97,7 +95,7 @@ export default function HomePage() {
 
           {/* Selected Institutional Client Logos Strip */}
           <div className="mt-10 pt-8 border-t border-cashmere-sand/40">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-cashmere-bronze text-center mb-6">
+            <p className="text-sm sm:text-base font-medium uppercase tracking-[0.12em] text-cashmere-bronze text-center mb-6">
               Trusted by Global Enterprises, Diplomatic Missions & Ethiopian Institutions
             </p>
             <ClientLogoMarquee />
@@ -105,14 +103,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SERVICES PREVIEW (CORPORATE ONLY) */}
+      {/* 3. SERVICES PREVIEW */}
       <section className="py-20 sm:py-24 bg-ivory">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl space-y-3">
-              <SectionEyebrow label="Corporate Services Only" />
+              <SectionEyebrow label="Corporate Services" />
               <h2 className="font-serif text-3xl sm:text-5xl text-emerald-brand leading-tight">
-                Structured Event Capabilities for High-Stakes Organizations
+                Our Corporate Event Services
               </h2>
             </div>
             <Link
@@ -126,14 +124,15 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {CORE_SERVICES.map((service) => (
-              <div
+              <Link
                 key={service.id}
-                className="group bg-ivory-card border border-cashmere-sand/60 p-8 shadow-card hover:shadow-editorial hover:border-emerald-brand/50 transition-all duration-300 flex flex-col justify-between"
+                href={`/booking?eventType=${encodeURIComponent(service.title)}`}
+                className="group bg-ivory-card border border-cashmere-sand/60 p-8 shadow-card hover:shadow-editorial hover:border-emerald-brand hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-brand transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-11 h-11 flex items-center justify-center bg-ivory text-emerald-brand border border-cashmere-sand group-hover:bg-emerald-brand group-hover:text-cashmere-blush transition-colors duration-300">
-                      {SERVICE_ICONS[service.iconName] || <Sparkles className="w-5 h-5" />}
+                    <div className="w-14 h-14 flex items-center justify-center bg-emerald-brand/5 text-emerald-brand border border-emerald-brand/30 group-hover:bg-emerald-brand group-hover:text-cashmere-blush transition-colors duration-300">
+                      {SERVICE_ICONS[service.iconName] || <Sparkles className="w-6 h-6" strokeWidth={1.75} />}
                     </div>
                     <SparkleGlint tone="bronze" className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
@@ -145,18 +144,22 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-cashmere-sand/40 flex items-center justify-between text-xs">
-                  <span className="text-cashmere-bronze font-medium">{service.defaultPriceRange}</span>
-                  <Link
-                    href={`/booking?eventType=${encodeURIComponent(service.title)}`}
-                    className="text-emerald-brand font-semibold uppercase tracking-wider hover:text-cashmere-bronze inline-flex items-center gap-1"
-                  >
+                <div className="pt-4 border-t border-cashmere-sand/40 flex items-center justify-end text-xs">
+                  <span className="text-emerald-brand font-semibold uppercase tracking-wider group-hover:text-cashmere-bronze inline-flex items-center gap-1 transition-colors">
                     <span>Inquire</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
+          </div>
+
+          {/* Included-capabilities strip */}
+          <div className="mt-8 border-y border-cashmere-sand/60 py-5 text-center">
+            <p className="text-sm sm:text-base text-ink-body leading-relaxed">
+              <span className="font-semibold text-emerald-brand">Every event can include:</span>{' '}
+              multilingual MCs · live streaming · photo &amp; video · decor &amp; AV · guest generation
+            </p>
           </div>
         </div>
       </section>

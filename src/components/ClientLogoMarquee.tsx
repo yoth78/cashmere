@@ -24,12 +24,12 @@ export function ClientLogoMarquee() {
             {CLIENT_LOGOS.map((client) => (
               <div
                 key={`${copyIdx}-${client.name}`}
-                className="w-36 sm:w-44 h-20 bg-ivory-card border border-cashmere-sand/50 hover:border-emerald-brand/50 shadow-sm hover:shadow-card px-4 py-3 flex items-center justify-center shrink-0 transition-all duration-300 hover:-translate-y-0.5"
+                className="w-44 sm:w-56 h-24 sm:h-28 bg-ivory-card border border-cashmere-sand/50 hover:border-emerald-brand/50 shadow-sm hover:shadow-card px-5 py-4 flex items-center justify-center shrink-0 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <img
                   src={client.image}
                   alt={copyIdx === 0 ? client.name : ''}
-                  className="max-h-12 w-auto object-contain"
+                  className="h-14 sm:h-16 w-full object-contain"
                 />
               </div>
             ))}

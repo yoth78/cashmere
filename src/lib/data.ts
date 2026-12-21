@@ -637,10 +637,10 @@ export const CORPORATE_FAQS: FaqItem[] = [
 ];
 
 export const CLIENT_LOGOS = [
-  { name: 'wingu.africa', image: '/images/brand/clients/client-wingu-africa.jpg' },
-  { name: 'Jetour', image: '/images/brand/clients/client-jetour.jpg' },
   { name: 'IBM', image: '/images/brand/clients/client-ibm.jpg' },
+  { name: 'Jetour', image: '/images/brand/clients/client-jetour.jpg' },
   { name: 'Embassy of Brazil Addis Ababa', image: '/images/brand/clients/client-embassy-brazil.jpg' },
+  { name: 'wingu.africa', image: '/images/brand/clients/client-wingu-africa.jpg' },
   { name: 'Institutional Partner', image: '/images/brand/clients/client-ethiopian-seal.jpg' },
   { name: 'pawaPay', image: '/images/brand/clients/client-pawapay.jpg' },
   { name: 'Ashley Furniture Industries', image: '/images/brand/clients/client-ashley-furniture.jpg' },
@@ -722,9 +722,9 @@ export const UI_TRANSLATIONS = {
     navContact: 'Contact',
     bookCta: 'Book a Consultation',
     viewPortfolio: 'View Portfolio',
-    corporateBadge: 'Exclusively Corporate, Institutional & Organizational Events',
+    corporateBadge: 'Corporate, Institutional & Signature Events',
     tagline: 'Unforgettable Experiences',
-    heroHeadline: 'Strategy-Led Corporate Events Across Ethiopia.',
+    heroHeadline: 'Strategy and Impact Led Events Across Ethiopia.',
     heroSub:
       'From flagship product launches and diplomatic briefings to structured corporate workshops, Cashmere Events orchestrates brand-aligned experiences in Addis Ababa and beyond.',
     whatsappCta: 'Chat on WhatsApp',
@@ -740,9 +740,9 @@ export const UI_TRANSLATIONS = {
     navContact: 'ያግኙን',
     bookCta: 'ምክክር ይያዙ',
     viewPortfolio: 'ሥራዎችን ይመልከቱ',
-    corporateBadge: 'ለኩባንያዎች፣ ተቋማት እና ድርጅቶች ብቻ የሚዘጋጁ ዝግጅቶች',
+    corporateBadge: 'የኩባንያ፣ የተቋማት እና ልዩ ዝግጅቶች',
     tagline: 'የማይረሱ ልምዶች',
-    heroHeadline: 'በስትራቴጂ የተመሩ የድርጅት ዝግጅቶች በኢትዮጵያ።',
+    heroHeadline: 'በስትራቴጂ እና በተፅዕኖ የተመሩ ዝግጅቶች በኢትዮጵያ።',
     heroSub:
       'ከምርት ማስጀመሪያዎች እና ዲፕሎማሲያዊ ስብሰባዎች እስከ የድርጅት ወርክሾፖች ድረስ፣ ካሽሚር ኢቨንትስ በአዲስ አበባ እና በመላው ኢትዮጵያ ከፍተኛ ደረጃ ያላቸው ዝግጅቶችን ያዘጋጃል።',
     whatsappCta: 'በዋትስአፕ ያግኙን',
