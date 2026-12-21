@@ -172,7 +172,7 @@ export default function ServicesPage() {
                   href={`/booking?scope=${encodeURIComponent(scope.title)}`}
                   className="mt-8 inline-flex items-center justify-center gap-2 border border-emerald-brand text-emerald-brand hover:bg-emerald-brand hover:text-ivory py-3 px-5 text-xs uppercase tracking-[0.16em] font-semibold transition-colors"
                 >
-                  <span>Select {scope.title.split(' ')[0]} Scope</span>
+                  <span>Choose This Scope</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

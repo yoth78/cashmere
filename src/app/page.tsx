@@ -80,7 +80,7 @@ export default function HomePage() {
             ].map((stat) => (
               <div key={stat.label} className="border-l border-cashmere-sand pl-5">
                 <p className="font-serif text-4xl sm:text-5xl text-emerald-brand font-medium">
-                  {stat.value}
+                  <bdi dir="ltr">{stat.value}</bdi>
                 </p>
                 <p className="text-xs uppercase tracking-[0.18em] text-ink-muted mt-2">
                   {stat.label}

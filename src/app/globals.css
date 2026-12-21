@@ -107,7 +107,17 @@ h1, h2, h3, .font-editorial {
   background: #123F3C;
 }
 
-/* Amharic mode: Ethiopic script reads poorly with wide letter-spacing, so tighten it. */
-html[lang='am'] [class*='tracking-'] {
-  letter-spacing: 0.01em !important;
+/* Amharic, Arabic and Chinese read poorly with wide letter-spacing (and Arabic letters must stay joined). */
+html[lang='am'] [class*='tracking-'],
+html[lang='zh-CN'] [class*='tracking-'] {
+  letter-spacing: 0.02em !important;
+}
+html[lang='ar'] [class*='tracking-'],
+html[lang='ar'] body {
+  letter-spacing: 0 !important;
+}
+
+/* Arabic (right-to-left): point forward arrows the other way. */
+html[dir='rtl'] svg.lucide-arrow-right {
+  transform: scaleX(-1);
 }

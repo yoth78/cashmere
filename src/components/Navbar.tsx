@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, CalendarCheck } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
+import { LanguageMenu } from './LanguageMenu';
 
 export function Navbar() {
   const pathname = usePathname();
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -87,43 +88,7 @@ export function Navbar() {
 
           {/* Right controls: Language switcher + Book CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <div
-              className={`inline-flex items-center rounded-full border p-0.5 text-[11px] font-medium ${
-                isHomeTop
-                  ? 'border-emerald-border bg-emerald-deep/60 text-ivory'
-                  : 'border-cashmere-sand bg-ivory-soft text-emerald-brand'
-              }`}
-              role="group"
-              aria-label="Language switch"
-            >
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                className={`px-2.5 py-1 rounded-full transition-colors ${
-                  lang === 'en'
-                    ? isHomeTop
-                      ? 'bg-cashmere-blush text-emerald-brand'
-                      : 'bg-emerald-brand text-ivory'
-                    : 'opacity-75 hover:opacity-100'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('am')}
-                className={`px-2.5 py-1 rounded-full transition-colors ${
-                  lang === 'am'
-                    ? isHomeTop
-                      ? 'bg-cashmere-blush text-emerald-brand'
-                      : 'bg-emerald-brand text-ivory'
-                    : 'opacity-75 hover:opacity-100'
-                }`}
-                title="Amharic preview"
-              >
-                አማ
-              </button>
-            </div>
+            <LanguageMenu dark={isHomeTop} />
 
             <Link
               href="/booking"
@@ -140,17 +105,7 @@ export function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <div className="flex lg:hidden items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'en' ? 'am' : 'en')}
-              className={`px-2.5 py-1 text-[11px] font-semibold rounded-full border ${
-                isHomeTop
-                  ? 'border-emerald-border text-cashmere-blush'
-                  : 'border-cashmere-sand text-emerald-brand'
-              }`}
-            >
-              {lang === 'en' ? 'አማ' : 'EN'}
-            </button>
+            <LanguageMenu dark={isHomeTop} />
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}

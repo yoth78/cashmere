@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import {
   Cormorant_Garamond,
+  Noto_Naskh_Arabic,
+  Noto_Sans_Arabic,
   Noto_Sans_Ethiopic,
   Noto_Serif_Ethiopic,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageContext';
-import { AmharicTranslator } from '@/components/AmharicTranslator';
+import { PageTranslator } from '@/components/PageTranslator';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { BRAND_CONTACT } from '@/lib/data';
@@ -39,6 +41,23 @@ const notoSerifEthiopic = Noto_Serif_Ethiopic({
   subsets: ['ethiopic'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-ethiopic-serif',
+  display: 'swap',
+  preload: false,
+});
+
+// Arabic fonts (only downloaded when Arabic text is on screen).
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-arabic-sans',
+  display: 'swap',
+  preload: false,
+});
+
+const notoNaskhArabic = Noto_Naskh_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-arabic-serif',
   display: 'swap',
   preload: false,
 });
@@ -110,14 +129,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable} ${notoSansEthiopic.variable} ${notoSerifEthiopic.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable} ${notoSansEthiopic.variable} ${notoSerifEthiopic.variable} ${notoSansArabic.variable} ${notoNaskhArabic.variable}`}>
       <body className="min-h-screen flex flex-col bg-ivory text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <LanguageProvider>
-          <AmharicTranslator />
+          <PageTranslator />
           <Navbar />
           <main className="relative flex-1 pt-24 sm:pt-28">{children}</main>
           <Footer />

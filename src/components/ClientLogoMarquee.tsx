@@ -3,7 +3,7 @@ import { CLIENT_LOGOS } from '@/lib/data';
 
 export function ClientLogoMarquee() {
   return (
-    <div className="relative overflow-hidden marquee-group py-1">
+    <div className="relative overflow-hidden marquee-group py-1" dir="ltr">
       {/* Subtle left & right editorial fade edges */}
       <div
         aria-hidden="true"

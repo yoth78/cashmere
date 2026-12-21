@@ -1,8 +1,9 @@
-// Amharic copy for the site, keyed by the exact English text shown on the page.
-// Used by AmharicTranslator when the visitor switches the language to አማ.
+// Amharic (አማርኛ) copy for the site, keyed by the exact English text shown on the page.
 // To translate new copy: add the English text (exactly as displayed) and its Amharic here.
+import type { Dictionary } from './types';
 
-export const AM_TEXT: Record<string, string> = {
+const text: Record<string, string> = {
+  "Choose This Scope": "ይህን ወሰን ይምረጡ",
   "Home": "መነሻ",
   "Services": "አገልግሎቶች",
   "Portfolio": "ሥራዎቻችን",
@@ -212,9 +213,6 @@ export const AM_TEXT: Record<string, string> = {
   "Concept, spatial design, venue & all vendor procurement": "ሀሳብ፣ የቦታ ዲዛይን፣ የቦታ እና የሁሉም አቅራቢዎች ግዥ",
   "Guest generation, RSVPs, MCs, ushers & live production": "የእንግዶች ማሰባሰብ፣ የጥሪ ምላሾች፣ የመድረክ መሪዎች፣ አስተናጋጆች እና የቀጥታ ፕሮዳክሽን",
   "Complete budget stewardship & post-event impact report": "የተሟላ የበጀት አስተዳደር እና ከዝግጅት በኋላ የተፅዕኖ ሪፖርት",
-  "Select": "ይምረጡ",
-  "Full": "ሙሉ",
-  "Scope": "ወሰን",
   "Custom Modular Scope": "ብጁ ከፊል ወሰን",
   "Partial Planning": "ከፊል ዕቅድ",
   "Targeted Production & Vendor Integration": "የተመረጠ ፕሮዳክሽን እና የአቅራቢዎች ቅንጅት",
@@ -223,7 +221,6 @@ export const AM_TEXT: Record<string, string> = {
   "Procurement of remaining specialized production & talent": "የቀሩ ልዩ ፕሮዳክሽን እና ባለሙያዎች ግዥ",
   "Run-of-show engineering & technical rehearsals": "የፕሮግራም መርሐ ግብር ዝግጅት እና የቴክኒክ ልምምዶች",
   "Full on-site management during event execution": "በዝግጅቱ ወቅት በቦታው ላይ ሙሉ አስተዳደር",
-  "Partial": "ከፊል",
   "Execution & Stage Command": "አፈጻጸም እና የመድረክ ቁጥጥር",
   "Day-of Coordination": "የዝግጅቱ ቀን ቅንጅት",
   "Precision Run-of-Show Execution": "ትክክለኛ የፕሮግራም አፈጻጸም",
@@ -232,7 +229,6 @@ export const AM_TEXT: Record<string, string> = {
   "Site inspection, load-in supervision & AV soundcheck": "የቦታ ምልከታ፣ የመሣሪያዎች ተከላ ቁጥጥር እና የድምፅ ሙከራ",
   "Stage calling, VIP ushering & contingency handling": "የመድረክ ጥሪ፣ የVIP አስተናጋጅነት እና ያልተጠበቁ ሁኔታዎችን ማስተናገድ",
   "Post-event strike & venue handover verification": "ከዝግጅት በኋላ ማፍረስ እና ቦታውን የማስረከብ ማረጋገጫ",
-  "Day-of": "የዝግጅቱ ቀን",
   "Full Production Suite": "ሙሉ የፕሮዳክሽን ፓኬጅ",
   "13 Integrated Execution Capabilities": "13 የተቀናጁ የአፈጻጸም አቅሞች",
   "Event Concept and Design": "የዝግጅት ሀሳብ እና ዲዛይን",
@@ -541,7 +537,7 @@ export const AM_TEXT: Record<string, string> = {
   "Send This Package to Booking": "ይህን ፓኬጅ ለምዝገባ ይላኩ",
 };
 
-export const AM_PLACEHOLDERS: Record<string, string> = {
+const placeholders: Record<string, string> = {
   "Tell us about your upcoming launch, conference, or corporate workshop...": "ስለሚመጣው የምርት ማስተዋወቂያዎ፣ ኮንፈረንስዎ ወይም የድርጅት ወርክሾፕዎ ይንገሩን...",
   "e.g., 09:00 AM or Full Day": "ለምሳሌ፦ ከጠዋቱ 3:00 ወይም ሙሉ ቀን",
   "e.g., Skylight Hotel, Sheraton, Elilly, or Need Recommendations": "ለምሳሌ፦ ስካይላይት ሆቴል፣ ሸራተን፣ ኤሊሊ ወይም ምክር ያስፈልገኛል",
@@ -551,7 +547,10 @@ export const AM_PLACEHOLDERS: Record<string, string> = {
 };
 
 // Pattern rules for text that contains numbers (prices, ranges).
-export const AM_PATTERNS: Array<[RegExp, string]> = [
+const patterns: Array<[RegExp, string]> = [
   [/^(\d[\d,]*) Guests$/, '$1 እንግዶች'],
   [/^(\d[\d,]*) Attendees$/, '$1 ተሳታፊዎች'],
 ];
+
+const dictionary: Dictionary = { text, placeholders, patterns };
+export default dictionary;

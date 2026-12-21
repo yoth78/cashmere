@@ -2,13 +2,22 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { UI_TRANSLATIONS } from '@/lib/data';
+import { isLangCode, type LangCode } from '@/lib/translations';
 
-export type LangCode = 'en' | 'am';
+export type { LangCode } from '@/lib/translations';
+
+type UiStrings = Record<keyof (typeof UI_TRANSLATIONS)['en'], string>;
 
 interface LanguageContextValue {
   lang: LangCode;
   setLang: (lang: LangCode) => void;
-  t: (typeof UI_TRANSLATIONS)['en'] | (typeof UI_TRANSLATIONS)['am'];
+  t: UiStrings;
+}
+
+// Navbar/hero strings: Amharic has its own set; other languages start from English
+// and are translated on the page by PageTranslator.
+function uiStringsFor(lang: LangCode): UiStrings {
+  return lang === 'am' ? UI_TRANSLATIONS.am : UI_TRANSLATIONS.en;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -22,9 +31,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem('cashmere_lang');
-    if (saved === 'am' || saved === 'en') {
-      setLangState(saved);
-    }
+    if (isLangCode(saved)) setLangState(saved);
   }, []);
 
   const setLang = (next: LangCode) => {
@@ -33,7 +40,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: UI_TRANSLATIONS[lang] }}>
+    <LanguageContext.Provider value={{ lang, setLang, t: uiStringsFor(lang) }}>
       {children}
     </LanguageContext.Provider>
   );
